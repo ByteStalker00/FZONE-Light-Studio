@@ -1,181 +1,145 @@
 # FZONE Light Studio
 
-Desktop application for intelligent aquarium lighting control. Generates custom light profiles with smooth linear fades, PWM flicker protection, and astronomical calculations based on geographic position.
+Web configurator for **FZONE / BWT SmartAqua** aquarium lighting (SmartAqua Brite protocol).
 
-## 📋 Key Features
+**Live demo:** https://bytestalker00.github.io/FZONE-Light-Studio/
 
-- **6 predefined light profiles** optimized for specific purposes
-- **Linear fading** between profiles with smooth transitions
-- **PWM protection** against flicker in the 1-3% range
-- **Astronomical sunrise/sunset** calculations based on latitude/longitude
-- **Intuitive interface** with time-slot visualization and timeline graph
-- **QR code** for quick hardware configuration
-- **Import/Export** configurations via hexadecimal code
+It generates a QR code / hex payload that the official app can import, without needing an account or a server. Everything runs in the browser; the configuration is saved locally.
+
+## ✨ Features
+
+- **6 light profiles** (Sun & Moon, Blue Moon, Plant Growth, Day/Night, Full Light, Moon Only) plus one-click reset
+- **Up to 6 time slots** (HH:MM) with independent **White / Red / Green / Blue** levels (0–100%)
+- **24h chart** with linear interpolation between slots, photoperiod band and hover tooltip
+- **PWM anti-flicker protection**: 1–3% values are snapped to the stable 4% minimum (0% stays off)
+- **Astronomical sunrise/sunset** from latitude, longitude and date (NOAA formula, DST-aware)
+- **Night moon slider** to adjust blue-only night slots without touching daytime values
+- **QR code** (SVG preview + PNG download), **copy hex** and **import** with header/checksum validation
+- **Automatic local save** of the current configuration (restored on reload)
+- **14 languages**, including RTL Arabic
+- **Animated aquarium background** with drifting fish (automatically disabled for `prefers-reduced-motion`)
+- **Accessible**: keyboard-navigable profiles and language menu, labelled inputs, visible focus
 
 ## 🌅 Light Profiles
 
-### 1. `sunMoon` - "Sun & Moon"
-**Purpose**: Simulates the natural day-night cycle for home aquariums.
-- **Sunrise**: Gradual from dark to full light (22-92% intensity)
-- **Day**: Full light with balanced spectrum (W:92, R:48, G:20, B:62)
-- **Sunset**: Gradual dimming toward twilight
-- **Night**: Residual blue 04% for circadian rhythm
-- **Plants**: Suitable for mixed green and red plants
-- **Time slots**: 05:16 (sunrise) → 21:12 (sunset)
+Values are `W / R / G / B` percentages; interpolation between rows is linear.
 
-### 2. `moonBlue` - "Blue Moon"
-**Purpose**: Minimal blue night light, ideal to avoid disturbing fish and plants.
-- **Channel**: Only Blue active in all time slots
-- **Intensity**: Progressive 10% → 30% → 60% (max at night) → 40% → 20% → 5%
-- **Other channels**: Red, Green, White always off
-- **Observation**: Watch inhabitants at night without stressing them
-- **Time slots**: Moon active all night long
+### `sunMoon` — Sun & Moon
+Natural day/night cycle with residual moonlight.
 
-### 3. `growth` - "Plant Growth"
-**Purpose**: Maximum aquatic plant growth, intensive Red for photosynthesis.
-- **Red**: High 30%→75% at noon (peak red chlorophyll)
-- **Green**: Moderate 15%→35% (full spectrum without waste)
-- **Blue**: Low 10%→25% (regulates circadian rhythm)
-- **White**: 0%→80%→100% (supplementary light)
-- **Optimized**: For intense red plants and rapid growth
-- **Time slots**: 05:16 (sunrise) → 21:12 (sunset)
+| Time | W | R | G | B |
+|------|----|----|----|----|
+| 05:16 | 0 | 0 | 0 | 4 |
+| 06:16 | 22 | 18 | 12 | 8 |
+| 10:55 | 80 | 42 | 18 | 48 |
+| 13:14 | 92 | 48 | 20 | 62 |
+| 20:42 | 55 | 36 | 16 | 6 |
+| 21:12 | 0 | 0 | 0 | 4 |
 
-### 4. `dayNight` - "Day/Night"
-**Purpose**: Balanced day/night cycle for a general aquarium.
-- **Balanced**: All channels (W/R/G/B) rise together
-- **Day**: Full warm white light (W:100, R:55, G:52, B:52)
-- **Night**: All channels off
-- **Best for**: Community aquarium, basic fish+plants
-- **Time slots**: 05:16 (sunrise) → 21:12 (sunset)
+### `moonBlue` — Blue Moon
+Blue-only night lighting. Off during the day, ramp at moonrise and fade at dawn.
 
-### 5. `fullLight` - "Full Light"
-**Purpose**: Maximum light output for fast and demanding growth.
-- **Day**: All channels at 100% (W:100, R:100, G:100, B:100)
-- **Morning ramp**: Start at 70% and rise to 100% at sunrise
-- **Evening**: Reduced to 60% before dropping to 0 at night
-- **Purpose**: Demanding plants, corals, accelerated growth
-- **Time slots**: 05:16 (sunrise) → 21:12 (sunset)
+| Time | W | R | G | B |
+|------|----|----|----|----|
+| 08:00 | 0 | 0 | 0 | 0 |
+| 19:00 | 0 | 0 | 0 | 0 |
+| 20:00 | 0 | 0 | 0 | 4 |
+| 23:00 | 0 | 0 | 0 | 30 |
+| 02:00 | 0 | 0 | 0 | 15 |
+| 06:00 | 0 | 0 | 0 | 4 |
 
-### 6. `moonOnly` - "Moon Only"
-**Purpose**: Minimal night light, moon observation only.
-- **Single channel**: Constant Blue 04% across all 6 time slots
-- **Other channels**: White, Red, Green always off
-- **Night observation**: Visibility without turning on the whole aquarium
-- **Time slots**: Fixed blue all night (00:00 → 20:00 → 00:00)
+> At night `19:00 → 08:00` the blue channel ramps smoothly; during the day all channels are off.
+
+### `growth` — Plant Growth
+Higher red/white output for demanding plants. Monitor algae and start with the red channel lower if needed.
+
+| Time | W | R | G | B |
+|------|----|----|----|----|
+| 05:16 | 0 | 0 | 0 | 0 |
+| 06:16 | 25 | 28 | 14 | 4 |
+| 10:55 | 85 | 48 | 18 | 20 |
+| 13:14 | 95 | 58 | 24 | 22 |
+| 20:42 | 50 | 40 | 14 | 4 |
+| 21:12 | 0 | 0 | 0 | 0 |
+
+### `dayNight` — Day/Night
+Balanced community aquarium: all channels rise and fall together.
+
+| Time | W | R | G | B |
+|------|----|----|----|----|
+| 05:16 | 0 | 0 | 0 | 0 |
+| 06:16 | 30 | 24 | 18 | 10 |
+| 10:55 | 90 | 50 | 45 | 45 |
+| 13:14 | 100 | 55 | 52 | 52 |
+| 20:42 | 50 | 30 | 22 | 12 |
+| 21:12 | 0 | 0 | 0 | 0 |
+
+### `fullLight` — Full Light
+Maximum output (100% = the light's maximum rated power, 36 W / 1950 lm on the reference unit). Use with care.
+
+| Time | W | R | G | B |
+|------|----|----|----|----|
+| 05:16 | 0 | 0 | 0 | 0 |
+| 06:16 | 70 | 35 | 25 | 20 |
+| 10:55 | 100 | 100 | 100 | 100 |
+| 13:14 | 100 | 100 | 100 | 100 |
+| 20:42 | 60 | 35 | 22 | 12 |
+| 21:12 | 0 | 0 | 0 | 0 |
+
+### `moonOnly` — Moon Only
+Constant 4% blue on all six slots; minimal observation light.
 
 ## ⚙️ How to Use
 
-### Installation
-1. Run `FZONE Light Studio.exe` from the `bin/` folder
-2. The app starts at `http://127.0.0.1:8701/`
-3. No additional installations required
+1. Open the [live demo](https://bytestalker00.github.io/FZONE-Light-Studio/) or `index.html` (works also from `file://`).
+2. Pick a profile or edit the time slots manually.
+3. Optionally set **latitude / longitude / date** and click **Apply sunrise/sunset**, or **My position** (geolocation requires HTTPS or localhost).
+4. Scan the QR with the official app (BWT SmartAqua / FZone) or copy/download it.
+5. The current configuration is saved in `localStorage`; use **Reset** to restore `sunMoon`.
 
-### Setting Your Location
-1. Click the **📍 Location** button (left side)
-2. Enable geolocation or enter manually:
-   - **Latitude**: e.g. `45.0` (north-central Italy)
-   - **Longitude**: e.g. `9.0` (eastern Italy)
-   - **Date**: Current date or a specific one
-3. Click **Apply sunrise/sunset** to calculate the times
+### Night moon slider
+The slider adjusts only *blue-only* slots that are at night (18:00–05:59) or already have a blue level, so it never turns on blue during the day. The same value is used for the two night slots created by the sunrise/sunset sync.
 
-### Selecting a Profile
-1. Click one of the profile icons at the bottom:
-   - `Sun & Moon` - Sun and Moon
-   - `Blue Moon` - Blue Moon
-   - `Plant Growth` - Plant Growth
-   - `Day/Night` - Day/Night
-   - `Full Light` - Full Light
-   - `Moon Only` - Moon Only
-2. The W/R/G/B values load immediately into the tables
-3. A linear fade (20 seconds) starts toward the new values
+### PWM protection
+Values 1–3% are brought to **4%** when the field loses focus and in the encoded payload. This avoids visible flicker on the LED driver. Use 0% to turn a channel off.
 
-### Manual Adjustment
-- Modify the percentage values in the time-slot tables
-- Use the `time` inputs to set exact hours/minutes
-- Click **Generate** (Gen) to re-encode the QR config
-- Use **Import** to load previous configurations
+## 📦 Payload format
 
-### Fade
-- **20 seconds** per profile change
-- **35 seconds** for natural sunrise/sunset transitions
-- Automatic protection: PWM values 1-3% become 0 or 4%
-- Visible in the timeline graph area
+The QR text is `smartaqua_brite` + 136 hex characters (68 bytes):
 
-### QR Code & Config
-- Click **Generate QR** to create the hardware configuration code
-- Click **Copy Hex** to copy the hexadecimal code
-- Use **Import Hex** to load saved configurations
-- The format starts with `smartaqua_brite` followed by 68 hexadecimal characters
+| Offset | Bytes | Meaning |
+|--------|-------|---------|
+| 0–1 | `55 AA` | Header |
+| 2 | `06` | Slot count (fixed 6) |
+| 3 | `00` | Reserved |
+| 4 | `3E` | Reserved |
+| 5 | `04` | Reserved |
+| 6 | `01` | Reserved |
+| 7 + i×10 | `h, m, w, g, b, r, 0, 0, 0, 0` | Slot *i* (0–5), time then W/G/B/R order |
+| 67 | CRC | Sum of all previous bytes mod 256 |
 
-## 📊 Technical Specifications
+Import validates the byte count, the checksum, the `55 AA` header and that every slot has a valid time. Values outside 0–100% are clamped; invalid time bytes are rejected.
 
-### Astronomical Calculations
-- Uses lat/lon positions for accurate sunrise/sunset
-- Latitude: `45.0` ≈ San Benedetto del Tronto (43°N)
-- Longitude: `9.0` ≈ central Italy
-- Light duration: ~15-16 hours (mid-August)
+## 🛠️ Development
 
-### Hardware Output
-- Format: `smartaqua_brite` + CRC validation bytes
-- 6 time slots × (Hour, Minute, W, R, G, B)
-- CRC check bytes for integrity validation
-- Compatible with SmartAqua Brite drivers
+No build step and no dependencies (the QR library is vendored). File layout:
 
-### PWM Protection
-- Values in the 1-3% range are corrected automatically
-- 0% = off, 4%+ = safe minimum value
-- Prevents visible flicker on LED drivers
+- `index.html` — UI
+- `assets/js/main.js` — codec, validation, chart, sun calculation, autosave
+- `assets/js/presets.js` — light profiles
+- `assets/js/i18n.js` — 14-language support
+- `assets/css/style.css` — styling
+- `assets/js/vendor/qrcode.js` — Kazuhiko Arase QR generator (MIT)
 
-### Interface
-- **Timeline**: Horizontal graph with W/R/G/B channels
-- **Time slots**: 6-hour tables with editable values
-- **QR Code**: Quick hardware configuration
-- **Log**: Debugging and real-time events
+The site is published with GitHub Pages from the `main` branch root.
 
-## 🎯 For Italians (San Benedetto del Tronto)
+## ⚠️ Notes & limitations
 
-The app is pre-configured for:
-- **Latitude**: ~45.0 (corresponding to ~43°N SBT)
-- **Longitude**: ~9.0 (eastern Italy)
-- **Sunrise time**: Around 05:16 (mid-August)
-- **Sunset time**: Around 21:12 (mid-August)
-- **Day length**: ~15-16 hours
+- The device format supports **6 time slots**, not 24. The chart interpolates the 6 slots to show the full day.
+- Fewer than 6 rows are padded with an all-zero `00:00` slot — this can turn the light off at midnight. Add rows to fill the schedule (the UI warns you).
+- Sunrise/sunset is a NOAA approximation (±1–2 minutes); geolocation needs a secure context.
+- This is an unofficial tool and is not affiliated with FZONE / Kinwayn Tech. Verify important configurations in the official app.
 
-Adjust values based on your aquarium inhabitants:
-- **Red plants**: Increase the Red channel in the `growth`/`sunMoon` profiles
-- **Green plants**: The Green channel complements them in the same profiles
-- **Fish only**: Use `moonOnly` or `moonBlue` at night
-- **General aquarium**: `dayNight` offers optimal balance
+## 📄 License
 
-## 🛠️ Technical Development
-
-### File Structure
-- `assets/js/main.js` - Core logic, fade, validation
-- `assets/js/presets.js` - 6 optimized light profiles
-- `assets/js/i18n.js` - 20-language support
-- `assets/css/style.css` - Styling and page zoom
-- `build/build.bat` - Windows EXE compilation
-
-### Recent Updates
-- **Linear fade**: Smooth transition between profiles (20s)
-- **PWM protection**: Prevents flicker in the 1-3% range
-- **Optimized profiles**: Values consistent with each profile's name
-- **Sunrise/sunset fade**: 35 seconds for natural realism
-
-## 📝 Important Notes
-
-1. **Localization**: Sunrise/sunset times are based on the entered coordinates
-2. **Fade**: Transitions are visible but not disruptive
-3. **PWM**: The 1-3% protection is automatic and irreversible for stability
-4. **Profiles**: Each name matches its intent (moonBlue = blue, growth = red, etc.)
-5. **Backup**: Use Import/Export Hex code to save configurations
-
-## 📧 Support
-
-For issues or suggestions:
-- Check the browser console (F12) for errors
-- Geolocation requires browser permission
-- PWM values 1-3% are automatically protected
-
----
-*FZONE Light Studio - Aquarium Lighting Control*
+MIT — see [LICENSE](LICENSE).

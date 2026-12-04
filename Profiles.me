@@ -1,177 +1,140 @@
-# FZONE Light Studio - Complete Analysis & Profile
+# FZONE Light Studio — Analisi e profili
 
-## **📱 APP INFO**
-- **Name:** FZONE Light Studio
-- **Version:** 1.0.0 (2026)
-- **Status:** ✅ Fully Operational
-- **Platform:** Windows Desktop (Electron-based)
-- **Target:** Aquarium Lighting Control System
+## 📱 APP INFO
+- **Nome:** FZONE Light Studio
+- **Versione:** 1.1.0 (2026)
+- **Tipo:** Web app statica (HTML/CSS/JavaScript, nessuna dipendenza esterna)
+- **Deploy:** GitHub Pages — https://bytestalker00.github.io/FZONE-Light-Studio/
+- **Protocollo:** `smartaqua_brite` (QR / hex), compatibile con SmartAqua Brite
+- **Target:** illuminazione acquario FZONE / BWT SmartAqua
 
-## **🎯 HARDWARE SPECIFICATIONS**
-- **Model:** ② (23.6-31.5 inch tank - Medium-Large aquarium)
-- **Max Power:** 36W (physical limit)
-- **Total Lumens:** 1950lm
-- **LED Composition:**
-  - 120× LED 5730 (White - main visible light)
-  - 21× LED 5054 (RGB - color mixing)
-  - 6× LED 5730 (UV - moonlight enhancement)
-- **Location:** San Benedetto del Tronto (~43°N, Italy)
-- **Tank Width:** 23.6-31.4 inch (60-80cm)
+## 🎯 HARDWARE DI RIFERIMENTO
+- **Modello:** ② (acquario 60–80 cm)
+- **Potenza max:** 36 W
+- **Lumen totali:** 1950 lm
+- **LED:**
+  - 120× LED 5730 (bianco)
+  - 21× LED 5054 (RGB)
+  - 6× LED 5730 (UV, usati con il canale blu)
+- **Posizione tipica:** San Benedetto del Tronto (~43°N, ~13°E)
 
-## **📊 LIGHT PROFILES (6 Slots Optimized)**
+> I profili sono percentuali 0–100% per canale, non watt. 100% ≈ potenza massima dichiarata.
 
-### **1. sunMoon - "Sole e Luna" ⭐⭐⭐⭐⭐**
-- **Cycle:** Natural day-night simulation
-- **Dawn (05:16):** White 22% → RGB gradual
-- **Midday (13:14):** White 92%, Red 48%, Green 20%, Blue 62%
-- **Sunset (21:12):** White 55% → fade out
-- **Night:** Blue residual 04% (circadian rhythm)
-- **Power Usage:** 20-25W typical
-- **Best For:** Mixed plants, natural cycle
+## 📊 PROFILI LUCE (6 fasce orarie)
 
-### **2. moonBlue - "Luna Blu" ⭐⭐⭐⭐⭐**
-- **Objective:** Night blue minimal effect
-- **Unique Feature:** Uses your **6 LED UV** for brighter moonlight
-- **All Channels:** Blue only, White=0, Red=0, Green=0
-- **Progressive Intensity:** 10% → 30% → 60% (max) → 40% → 20% → 5%
-- **Power Usage:** <5W (night)
-- **Best For:** Night observation, UV enhancement
+Tutti i profili usano il formato del dispositivo: massimo **6 fasce**. Tra una fascia e la successiva il dispositivo interpola linearmente. I valori sono `W / R / G / B`.
 
-### **3. growth - "Crescita Piante" ⭐⭐⭐⭐✅**
-- **Objective:** Maximum plant growth, intense red
-- **⚠️ Important:** Only 21 RGB LEDs (vs 40-60 on premium lights)
-- **Recommendation:** Start Red at **50%** for first 2 weeks, then increase to 60-70% if no algae
-- **White:** 50-100% depending on growth phase
-- **Power Usage:** 25-30W typical
-- **Best For:** Plant growth with algae monitoring
+### 1. `sunMoon` — "Sole e Luna"
+| Orario | W | R | G | B |
+|--------|----|----|----|----|
+| 05:16 | 0 | 0 | 0 | 4 |
+| 06:16 | 22 | 18 | 12 | 8 |
+| 10:55 | 80 | 42 | 18 | 48 |
+| 13:14 | 92 | 48 | 20 | 62 |
+| 20:42 | 55 | 36 | 16 | 6 |
+| 21:12 | 0 | 0 | 0 | 4 |
 
-### **4. dayNight - "Giorno/Notte" ⭐⭐⭐⭐⭐**
-- **Objective:** Balanced community aquarium
-- **Feature:** All channels (W/R/G/B) increase together synchronously
-- **Day:** White 100%, Red 55%, Green 52%, Blue 52%
-- **Night:** All channels off
-- **Power Usage:** 20-30W typical
-- **Best For:** Community tanks, general use
+Ciclo naturale con luce lunare residua al 4% durante la notte.
 
-### **5. fullLight - "Luce Piena" ⭐⭐⭐⭐⭐**
-- **Objective:** Maximum light output
-- **Feature:** **100% = your maximum power (36W)**
-- **Day:** All channels at 100% (1950lm total)
-- **Evening:** Gradual dimming to 60%
-- **Power Usage:** 36W (maximum)
-- **Best For:** Demanding plants, maximum intensity
+### 2. `moonBlue` — "Luna Blu"
+| Orario | W | R | G | B |
+|--------|----|----|----|----|
+| 08:00 | 0 | 0 | 0 | 0 |
+| 19:00 | 0 | 0 | 0 | 0 |
+| 20:00 | 0 | 0 | 0 | 4 |
+| 23:00 | 0 | 0 | 0 | 30 |
+| 02:00 | 0 | 0 | 0 | 15 |
+| 06:00 | 0 | 0 | 0 | 4 |
 
-### **6. moonOnly - "Solo Luna" ⭐⭐⭐⭐⭐**
-- **Objective:** Minimal nighttime light
-- **Feature:** Only your **6 LED UV** active
-- **All other channels:** Off (0%)
-- **Constant Blue:** 04% throughout 24 hours
-- **Power Usage:** <5W
-- **Best For:** Night viewing without stress
+Solo blu, spento di giorno: alba lunare alle 20:00, picco alle 23:00, calo fino alle 06:00.
+Lo slider "Intensità luna notturna" interviene solo sulle fasce blu notturne.
 
-## **⏰ 24-HOUR MODE (NEW - DEFAULT)**
-- **Active Slots:** 24 hourly points (vs 6 classic slots)
-- **Transitions:** Smooth interpolation (no sudden jumps)
-- **Color Temperature:** Gradual 6500K (morning) → 3000K (evening)
-- **Sunrise/Sunset:** Natural 35s fade distributed over 24 hours
-- **Benefit:** Maximum realism, better for sensitive fish/plants
-- **Default:** `PRESET_SLOT_MODE = 24`
+### 3. `growth` — "Crescita Piante"
+| Orario | W | R | G | B |
+|--------|----|----|----|----|
+| 05:16 | 0 | 0 | 0 | 0 |
+| 06:16 | 25 | 28 | 14 | 4 |
+| 10:55 | 85 | 48 | 18 | 20 |
+| 13:14 | 95 | 58 | 24 | 22 |
+| 20:42 | 50 | 40 | 14 | 4 |
+| 21:12 | 0 | 0 | 0 | 0 |
 
-## **🖥️ APP FEATURES**
+Rosso più alto a mezzogiorno. Consiglio: partire con il rosso più basso e aumentare solo se non compaiono alghe.
 
-### **Core Features:**
-- ✅ **24-hour timeline chart** with W/R/G/B channels
-- ✅ **Color legend** on chart (White/Red/Green/Blue)
-- ✅ **Enhanced tooltips** on mouse hover (exact values + trend)
-- ✅ **6 preset profiles** with full customization
-- ✅ **Geolocation sun/sunset** calculation (SBT Italy)
-- ✅ **PWM protection** (prevents flicker at 1-3%)
-- ✅ **Linear fade** (20s profile change, 35s sunrise/sunset)
-- ✅ **QR code generation** for configuration sharing
-- ✅ **Hex code export/import** for presets
-- ✅ **Version 1.0.0** displayed in INFO area
+### 4. `dayNight` — "Giorno/Notte"
+| Orario | W | R | G | B |
+|--------|----|----|----|----|
+| 05:16 | 0 | 0 | 0 | 0 |
+| 06:16 | 30 | 24 | 18 | 10 |
+| 10:55 | 90 | 50 | 45 | 45 |
+| 13:14 | 100 | 55 | 52 | 52 |
+| 20:42 | 50 | 30 | 22 | 12 |
+| 21:12 | 0 | 0 | 0 | 0 |
 
-### **Timeline Chart Improvements:**
-- ✅ Color legend sidebar (W/R/G/B with color swatches)
-- ✅ Vertical ruler on hover (shows exact hour)
-- ✅ Tooltip with precise W/R/G/B percentages
-- ✅ Hour markers every 3 hours (00, 03, 06, 09, 12, 15, 18, 21)
-- ✅ Photoperiod shaded area (first to last active slot)
+Bilanciato per acquari di comunità: tutti i canali salgono e scendono insieme.
 
-### **Configuration Management:**
-- ✅ **Save/Load** presets via QR code
-- ✅ **Import/Export** hex codes
-- ✅ **6-slot classic mode** as fallback
-- ✅ **24-hour advanced mode** (default)
-- ✅ **Auto-save** configuration in browser
+### 5. `fullLight` — "Luce Piena"
+| Orario | W | R | G | B |
+|--------|----|----|----|----|
+| 05:16 | 0 | 0 | 0 | 0 |
+| 06:16 | 70 | 35 | 25 | 20 |
+| 10:55 | 100 | 100 | 100 | 100 |
+| 13:14 | 100 | 100 | 100 | 100 |
+| 20:42 | 60 | 35 | 22 | 12 |
+| 21:12 | 0 | 0 | 0 | 0 |
 
-## **🎨 CHANNEL MAPPING (W/R/G/B)**
-| Channel | LED Type | Color | Purpose |
-|---------|----------|-------|---------|
-| **W** | 120× 5730 White | #ffffff | Main visible light |
-| **R** | 21× 5054 Red | #e5534b | Plant growth, red spectrum |
-| **G** | 21× 5054 Green | #3fb950 | Plant health, green spectrum |
-| **B** | 6× 5730 + RGB | #58a6ff | Moon effect, blue spectrum |
+Massima potenza (36 W / 1950 lm nel modello di riferimento). Da usare con cautela.
 
-**Power Scale:** 0-100% (100% = 36W = 1950lm)
+### 6. `moonOnly` — "Solo Luna"
+Blu costante al 4% su tutte e 6 le fasce (00:00, 04:00, 08:00, 12:00, 16:00, 20:00). Luce minima per osservazione notturna.
 
-## **📅 GEOLOCATION (San Benedetto del Tronto)**
-- **Latitude:** ~43°N
-- **Longitude:** ~13°E
-- **Sunrise/Sunset:** Calculated dynamically based on date
-- **Feature:** Click "Sole" button to sync with local sun times
+## ⚙️ FUNZIONALITÀ EFFETTIVE
+- ✅ 6 profili + pulsante **Ripristina**
+- ✅ 6 fasce orarie editabili (HH:MM, W/R/G/B 0–100)
+- ✅ Grafico 24h con interpolazione, banda del fotoperiodo e tooltip al passaggio del mouse
+- ✅ Slider luna notturna (0–30%)
+- ✅ Sincronizzazione alba/tramonto da latitudine, longitudine e data (formula NOAA, fuso orario della data scelta)
+- ✅ Protezione PWM: valori 1–3% portati a 4% (0% resta spento)
+- ✅ QR code (anteprima SVG + download PNG)
+- ✅ Copia hex e import con verifica header/checksum
+- ✅ Salvataggio automatico della configurazione in `localStorage`
+- ✅ 14 lingue, incluse arabo (RTL), giapponese, cinese e coreano
+- ✅ Input etichettati, profili e menu lingua navigabili da tastiera
 
-## **🔧 TECHNICAL SPECS**
-- **Build:** Electron + JavaScript + Canvas 2D
-- **Version:** 1.0.0 (released 2026)
-- **PWM Frequency:** Protected range 1-3% (no flicker)
-- **Canvas Resolution:** Device pixel ratio aware
-- **Responsive:** Adapts to window resize
-- **Export:** PNG QR code, Hex code copy
+## 🎨 MAPPA CANALI
+| Canale | LED | Uso |
+|--------|-----|-----|
+| **W** | 120× 5730 bianco | Luce principale |
+| **R** | 21× 5054 rosso | Crescita piante, spettro rosso |
+| **G** | 21× 5054 verde | Spettro completo |
+| **B** | 21× 5054 blu + 6× UV | Luna, spettro blu |
 
-## **📦 FILES INCLUDED**
-| File | Description |
-|------|-------------|
-| `assets/js/main.js` | Core logic, chart drawing, presets |
-| `assets/js/presets.js` | 6 profiles + 24-hour interpolation |
-| `bin/FZONE Light Studio.exe` | Compiled Windows executable |
-| `README.md` | Complete user documentation |
-| `Profiles.me` | This file - complete analysis |
-| `assets/img/fzone-logo.png` | Application logo |
+## 🔧 FORMATO PAYLOAD (68 byte)
+```
+55 AA 06 00 3E 04 01
+per ogni fascia (6): h, m, w, g, b, r, 00, 00, 00, 00
+CRC = somma di tutti i byte precedenti mod 256
+```
+Testo QR: `smartaqua_brite` + 136 caratteri esadecimali.
 
-## **🆕 ULTIME MODIFICHE (Versione 1.0.0)**
-| Modification | Date | Status |
-|--------------|------|--------|
-| Modalità 24 ore implementata | Recent | ✅ Attiva di default |
-| Versione 1.0.0 aggiunta | Recent | ✅ Info display |
-| Errore immagine/logo risolto | Recent | ✅ Webp rimosso |
-| Miglioramenti grafico 24h | Recent | ✅ Legenda + Tooltip |
-| Hardware 36W ottimizzato | Recent | ✅ Tutti profili |
-| EXE ricompilato | Recent | ✅ Build finale |
+## 📅 ALBA/TRAMONTO
+- Formula NOAA (errore tipico ±1–2 minuti)
+- Latitudine: -90…90; longitudine: -180…180
+- Il fuso orario usato è quello della data selezionata (gestisce l'ora legale)
+- Geolocalizzazione solo su HTTPS o localhost
+- Ai poli il calcolo può restituire "giorno/notte polare" e viene mostrato un avviso
 
-## **💡 USER GUIDE (Rapid)**
-1. **Apri l'app** - `FZONE Light Studio.exe`
-2. **Scegli profilo** - Clicca su sunMoon, moonBlue, ecc.
-3. **Modalità 24h** - Attiva da impostazioni (default)
-4. **Osserva grafico** - Timeline con W/R/G/B in tempo reale
-5. **Mouse hover** - Tooltip valori precisi + righello
-6. **Esporta** - QR code o codice esadecimale
-7. **Luce naturale** - Geolocalizzazione SBT automatica
+## ⚠️ LIMITI NOTI
+- Il formato del dispositivo prevede **6 fasce**, non 24: il grafico le interpola, ma non è possibile salvare 24 punti.
+- Con meno di 6 righe il payload viene completato con una fascia `00:00` a zero: può spegnere la luce a mezzanotte. L'app avvisa.
+- I valori 1–3% vengono corretti a 4% per evitare sfarfallii.
+- Tool non ufficiale, non affiliato a FZONE / Kinwayn Tech. Verificare sempre il QR nell'app ufficiale.
 
-## **⚠️ IMPORTANT NOTES**
-- **Non superare 100% potenza** (limite fisico 36W)
-- **Monitorare alghe** con profilo growth (inizia al 50% Rosso)
-- **Usa moonBlue/notte** per osservazione notturna
-- **Slot classici** disponibili come fallback (modalità 6)
-- **Pulizia regolare** dei contatti LED per massima efficienza
-
-## **📞 SUPPORTO**
-- **Issue:** Segnala bug o suggerimenti
-- **Feedback:** Miglioramenti profili luce
-- **Compatibilità:** Hardware 36W testato e ottimizzato
+## 🆕 CRONOLOGIA
+| Versione | Modifiche |
+|----------|-----------|
+| 1.1.0 | Bugfix ordinamento grafico, clamping valori, PWM 1–3%→4%, fuso orario alba/tramonto, profilo moonBlue progressivo, autosalvataggio, reset, 14 lingue complete, accessibilità, README/Profiles corretti |
+| 1.0.0 | Prima release del configuratore QR |
 
 ---
-
-*FZONE Light Studio - Versione 1.0.0 - Ottimizzato per hardware 36W/1950lm*
-*Hardware: San Benedetto del Tronto (~43°N, Italy) - Tutti i diritti riservati*
-*Analisi completata: Tutte le funzionalità verificate e confermate operative*
+*FZONE Light Studio v1.1.0 — configuratore non ufficiale per FZONE / BWT SmartAqua.*
